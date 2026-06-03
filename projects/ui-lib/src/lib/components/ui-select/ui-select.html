@@ -1,0 +1,18 @@
+<div class="flex flex-col gap-1.5 w-full">
+  @if (label()) {
+    <label class="text-xs font-semibold text-slate-400 uppercase">{{ label() }}</label>
+  }
+  
+  <select 
+    [value]="value()"
+    [disabled]="disabled()"
+    (change)="onSelectChange($event)"
+    class="w-full bg-slate-950 border border-slate-800 text-slate-200 text-sm rounded px-3 py-2 focus:border-green-500 focus:outline-none disabled:opacity-50">
+    
+    <option [value]="null" disabled selected>{{ placeholder() }}</option>
+    
+    @for (option of options(); track option.value) {
+      <option [value]="option.value">{{ option.label }}</option>
+    }
+  </select>
+</div>
