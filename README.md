@@ -31,7 +31,7 @@ Usa el paquete publicado en `node_modules/@jhotis12/ui-lib`. No requiere compila
 
 ```bash
 npm run dev          # Inicia el servidor directamente
-npm run build:npm    # Compila solo la app demo
+npm run build        # Compila solo la app demo
 ```
 
 **tsconfig.json:** mantén comentada la línea del path alias:
@@ -45,8 +45,7 @@ npm run build:npm    # Compila solo la app demo
 Usa el build local de la librería. Útil para desarrollar y probar cambios en los componentes sin publicar.
 
 ```bash
-npm run build        # Compila ui-lib + demo-app
-npm run dev:local    # (o: ng build ui-lib --watch + ng serve en dos terminales)
+npm run build:local  # Compila ui-lib + demo-app
 ```
 
 **tsconfig.json:** descomenta la línea del path alias:
