@@ -46,6 +46,10 @@ module.exports = {
           '0%': { transform: 'scale(0.8)', opacity: '0' },
           '100%': { transform: 'scale(1)', opacity: '1' },
         },
+        'fade-in': {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
       },
       animation: {
         'portal-spin': 'portal-spin 6s linear infinite',
@@ -56,6 +60,7 @@ module.exports = {
         'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
         'scan-beam': 'scan-beam 2s linear infinite',
         'portal-open': 'portal-open 0.3s ease-out',
+        'fade-in': 'fade-in 0.5s ease-out',
       },
     },
   },

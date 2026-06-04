@@ -42,7 +42,8 @@
       
       @else {
         @for (row of rows(); track $index) {
-          <tr class="transition-colors duration-150" style="border-color: rgba(69, 248, 132, 0.08);"
+          <tr class="transition-colors duration-150 animate-fade-in"
+              style="border-color: rgba(69, 248, 132, 0.08); animation-delay: {{ $index * 40 }}ms; animation-fill-mode: backwards;"
               [style.background]="$index % 2 === 1 ? 'rgba(69, 248, 132, 0.02)' : 'transparent'"
               (mouseenter)="0" (mouseleave)="0"
               [class.hover:bg-[#45f884]/[0.04]]="true">

@@ -1,14 +1,17 @@
 <ui-card [title]="getString(record(), 'name')"
-         subtitle=""
+         [subtitle]="subtitle()"
          elevation="raised">
   <div class="flex flex-col gap-4">
 
     @if (resourceType() === 'character') {
-      @if (getImageUrl(record(), 'image')) {
+      @if (getImageUrl(record(), 'image'); as imgUrl) {
         <div class="relative rounded-xl overflow-hidden"
              style="box-shadow: 0 0 12px rgba(69, 248, 132, 0.35);">
           <div class="absolute inset-0 rounded-xl border border-[#45f884]/30 pointer-events-none"></div>
-          <img [src]="getImageUrl(record(), 'image')" alt="" class="w-full">
+          <div class="w-full aspect-square animate-pulse rounded-xl"
+               style="background: rgba(69, 248, 132, 0.08);"></div>
+          <img [src]="imgUrl" alt=""
+               class="absolute inset-0 w-full h-full object-cover animate-fade-in">
         </div>
       }
     }
@@ -38,7 +41,7 @@
         </div>
         <div class="flex justify-between">
           <span class="text-[#45f884]/50 text-[10px] tracking-[0.2em] uppercase">Creación</span>
-          <span class="text-slate-300">{{ getString(record(), 'created') }}</span>
+          <span class="text-slate-300">{{ formatDate(record(), 'created') }}</span>
         </div>
       </div>
     } @else if (resourceType() === 'episode') {
@@ -62,7 +65,7 @@
         </div>
         <div class="flex justify-between">
           <span class="text-[#45f884]/50 text-[10px] tracking-[0.2em] uppercase">Creación</span>
-          <span class="text-slate-300">{{ getString(record(), 'created') }}</span>
+          <span class="text-slate-300">{{ formatDate(record(), 'created') }}</span>
         </div>
       </div>
     } @else if (resourceType() === 'location') {
@@ -86,7 +89,7 @@
         </div>
         <div class="flex justify-between">
           <span class="text-[#45f884]/50 text-[10px] tracking-[0.2em] uppercase">Creación</span>
-          <span class="text-slate-300">{{ getString(record(), 'created') }}</span>
+          <span class="text-slate-300">{{ formatDate(record(), 'created') }}</span>
         </div>
       </div>
     }
