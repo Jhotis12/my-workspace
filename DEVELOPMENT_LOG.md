@@ -1,0 +1,37 @@
+# Development Log
+
+## Estructura del Proyecto
+
+Se creó un Angular workspace con dos projects: `ui-lib` (librería de componentes) y `demo-app` (aplicación demo que consume la librería).
+
+## Decisiones Técnicas
+
+- Todos los componentes usan `standalone: true` y `ChangeDetectionStrategy.OnPush`
+- Se usa Signals API (`input()`, `output()`, `model()`) en lugar de decoradores `@Input`/`@Output`
+- Prefijo consistente `ui-` para todos los selectores de componentes
+- Tailwind CSS v3 para estilos, con animaciones definidas en `tailwind.config.js`
+- Diseño visual inspirado en Rick & Morty: portal green `#45f884` como color principal
+- Panel lateral en desktop, overlay full-screen en mobile
+
+## Uso de Herramientas de IA
+
+### Claude (opencode)
+Se utilizó para:
+- Refactorizar el código para separar responsabilidades en archivos más pequeños
+- Agregar tipado estricto (interfaces Character, Episode, Location) eliminando usos de `any`
+- Agregar JSDoc a todos los inputs, outputs y métodos públicos
+- Corregir la configuración de Tailwind (eliminar paquete v4 incompatible)
+- Agregar input `loading` faltante en `ui-select`
+- Hacer que el detalle del panel muestre campos según el tipo de recurso
+
+### Decisiones con IA
+- Se aceptó la creación de interfaces específicas para Character, Episode y Location para eliminar `any`
+- Se aceptó modificar los tests rotos para que reflejen el contenido real de la app
+- Se aceptó la eliminación de archivos CSS vacíos y del componente placeholder `UiLib`
+
+## Retos y Soluciones
+
+1. **Incompatibilidad Tailwind v3/v4**: `@tailwindcss/postcss` v4 estaba instalado junto con `tailwindcss` v3. Se eliminó el paquete v4 ya que Tailwind v3 incluye su propio plugin PostCSS.
+2. **Panel de detalle genérico**: El detalle estaba hardcodeado para personajes. Se modificó para mostrar campos diferentes según el tipo de recurso (character/episode/location).
+3. **Eliminación de `any`**: Se requería tipado estricto. Se crearon interfaces en `models/rick-and-morty.ts` y se tiparon todos los signals y métodos.
+4. **Faltaba `loading` en ui-select**: Se agregó el input `loading` al componente y se vinculó al atributo `disabled` del select.
