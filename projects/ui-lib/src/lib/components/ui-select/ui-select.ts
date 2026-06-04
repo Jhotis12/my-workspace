@@ -1,6 +1,5 @@
-import { Component, input, output, model, ChangeDetectionStrategy } from '@angular/core';
+import { Component, input, output, model, signal, ChangeDetectionStrategy } from '@angular/core';
 
-// Interfaz exportada para tipar estrictamente las opciones del select
 export interface SelectOption {
   label: string;
   value: string;
@@ -13,27 +12,46 @@ export interface SelectOption {
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class UiSelectComponent {
+
+  /** Lista de opciones disponibles */
   options = input.required<SelectOption[]>();
+
+  /** Etiqueta visible sobre el select */
   label = input<string>('');
+
+  /** Texto placeholder cuando no hay selección */
   placeholder = input<string>('Seleccione...');
+
+  /** Estado de carga (deshabilita el control) */
+  loading = input<boolean>(false);
+
+  /** Bloquea la interacción con el select */
   disabled = input<boolean>(false);
 
-  // model() es una de las grandes novedades de Angular 17.2+
-  // Crea un enlace bidireccional (Two-Way Data Binding). 
-  // Permite que el padre lea y modifique este valor directamente usando [(value)]="miVariable"
+  /** Valor seleccionado con two-way binding */
   value = model<string | null>(null);
-  
-  // Output adicional por si el padre quiere recibir el objeto completo y no solo el valor string
+
+  /** Emite el objeto completo de la opción seleccionada */
   selectionChange = output<SelectOption>();
 
-  // Se ejecuta cuando el usuario selecciona una opción en el HTML
+  /** Indica si el select tiene el foco, para estilos visuales */
+  isFocused = signal(false);
+
+  /** Marca el foco al entrar en el select */
+  onFocus(): void {
+    this.isFocused.set(true);
+  }
+
+  /** Marca la pérdida de foco al salir del select */
+  onBlur(): void {
+    this.isFocused.set(false);
+  }
+
+  /** Maneja el cambio de selección y emite el valor y la opción completa */
   onSelectChange(event: Event): void {
     const selectElement = event.target as HTMLSelectElement;
-    
-    // Actualiza la Signal del modelo con el nuevo valor
     this.value.set(selectElement.value);
-    
-    // Busca la opción completa en el array original para emitirla
+
     const foundOption = this.options().find(opt => opt.value === selectElement.value);
     if (foundOption) {
       this.selectionChange.emit(foundOption);
