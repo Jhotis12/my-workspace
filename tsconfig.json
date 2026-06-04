@@ -15,8 +15,8 @@
     "target": "ES2022",
     "module": "preserve",
     "paths": {
-      "ui-lib": ["./dist/ui-lib"]
-    }
+      // @jhotis12/ui-lib: ["./dist/ui-lib"]   // ← Descomentar para modo local (requiere ng build ui-lib primero)
+    }                                         //   Comentado  = modo npm (usa el paquete de node_modules)
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
