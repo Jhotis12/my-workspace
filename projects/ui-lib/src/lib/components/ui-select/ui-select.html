@@ -1,18 +1,38 @@
 <div class="flex flex-col gap-1.5 w-full">
   @if (label()) {
-    <label class="text-xs font-semibold text-slate-400 uppercase">{{ label() }}</label>
+    <label class="text-[10px] font-monitor font-bold text-[#45f884]/70 uppercase tracking-[0.2em]">{{ label() }}</label>
   }
   
-  <select 
-    [value]="value()"
-    [disabled]="disabled()"
-    (change)="onSelectChange($event)"
-    class="w-full bg-slate-950 border border-slate-800 text-slate-200 text-sm rounded px-3 py-2 focus:border-green-500 focus:outline-none disabled:opacity-50">
-    
-    <option [value]="null" disabled selected>{{ placeholder() }}</option>
-    
-    @for (option of options(); track option.value) {
-      <option [value]="option.value">{{ option.label }}</option>
+    <div class="relative">
+    <select 
+      [value]="value()"
+      [disabled]="disabled() || loading()"
+      (change)="onSelectChange($event)"
+      (focus)="onFocus()"
+      (blur)="onBlur()"
+      class="w-full border text-slate-200 text-xs rounded px-2.5 py-1.5 focus:outline-none disabled:opacity-50 font-body transition-all duration-200"
+      [class.pr-7]="loading()"
+      [style.background]="'rgba(10, 10, 26, 0.8)'"
+      [style.border-color]="isFocused() ? '#45f884' : 'rgba(69, 248, 132, 0.35)'"
+      [style.box-shadow]="isFocused() ? '0 0 12px rgba(69,248,132,0.4), inset 0 0 20px rgba(69,248,132,0.05)' : 'none'"
+      [style.background-image]="isFocused() ? 'linear-gradient(90deg, transparent 0%, rgba(69,248,132,0.08) 50%, transparent 100%)' : 'none'"
+      [style.background-size]="isFocused() ? '200% 100%' : 'none'"
+      [class.animate-scan-beam]="isFocused()">
+      
+      <option [value]="null" disabled selected>{{ placeholder() }}</option>
+      
+      @for (option of options(); track option.value) {
+        <option [value]="option.value">{{ option.label }}</option>
+      }
+    </select>
+
+    @if (loading()) {
+      <svg class="absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 animate-spin text-[#45f884]"
+           xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" />
+        <path class="opacity-75" fill="currentColor"
+              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+      </svg>
     }
-  </select>
+  </div>
 </div>
