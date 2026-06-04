@@ -1,20 +1,22 @@
-<div class="w-full overflow-x-auto border border-slate-800 rounded-lg bg-slate-900/50">
-  <table class="w-full text-left border-collapse text-slate-300">
+<div class="w-full rounded-xl">
+  <table class="w-full text-left border-collapse">
     
-    <thead>
-      <tr class="border-b border-slate-800 bg-slate-900 text-xs font-semibold text-green-400 uppercase">
+    <thead class="sticky top-0 z-10">
+      <tr class="border-b text-xs font-monitor font-bold text-[#45f884]/80 uppercase tracking-[0.15em]"
+          style="border-color: rgba(69, 248, 132, 0.2); background: rgb(10, 10, 26);">
         @for (col of columns(); track col.key) {
-          <th class="p-4">{{ col.header }}</th>
+          <th class="p-4 text-slate-300">{{ col.header }}</th>
         }
-        <th class="p-4 text-right">Acciones</th>
+        <th class="p-4 text-right text-slate-300">Acciones</th>
       </tr>
     </thead>
 
-    <tbody class="divide-y divide-slate-800/50 text-sm">
+    <tbody class="divide-y text-sm font-body text-slate-300"
+           style="border-color: rgba(69, 248, 132, 0.08);">
       
       @if (errorMessage()) {
         <tr>
-          <td [attr.colspan]="columns().length + 1" class="p-8 text-center text-red-400">
+          <td [attr.colspan]="columns().length + 1" class="p-8 text-center font-monitor text-[#f72585]">
             {{ errorMessage() }}
           </td>
         </tr>
@@ -23,16 +25,16 @@
       @else if (loading()) {
         @for (row of getSkeletonRows(); track $index) {
           <tr class="animate-pulse"> @for (col of columns(); track $index) {
-              <td class="p-4"><div class="h-4 bg-slate-800 rounded w-2/3"></div></td>
+              <td class="p-4"><div class="h-4 rounded w-2/3" style="background: rgba(69, 248, 132, 0.12);"></div></td>
             }
-            <td class="p-4"><div class="h-7 bg-slate-800 rounded w-full"></div></td>
+            <td class="p-4"><div class="h-7 rounded w-full" style="background: rgba(69, 248, 132, 0.12);"></div></td>
           </tr>
         }
       } 
       
       @else if (rows().length === 0) {
         <tr>
-          <td [attr.colspan]="columns().length + 1" class="p-8 text-center text-slate-500">
+          <td [attr.colspan]="columns().length + 1" class="p-8 text-center text-slate-500 font-monitor text-xs tracking-wider">
             {{ emptyMessage() }}
           </td>
         </tr>
@@ -40,15 +42,28 @@
       
       @else {
         @for (row of rows(); track $index) {
-          <tr class="hover:bg-slate-800/30">
+          <tr class="transition-colors duration-150" style="border-color: rgba(69, 248, 132, 0.08);"
+              [style.background]="$index % 2 === 1 ? 'rgba(69, 248, 132, 0.02)' : 'transparent'"
+              (mouseenter)="0" (mouseleave)="0"
+              [class.hover:bg-[#45f884]/[0.04]]="true">
             
             @for (col of columns(); track col.key) {
-              <td class="p-4">{{ row[col.key] }}</td>
+              <td class="p-4">{{ getCellValue(row, col.key) }}</td>
             }
             
             <td class="p-4 text-right">
-              <button (click)="actionTriggered.emit({ action: 'view', row })" class="mr-2 text-green-400 hover:text-green-300">Ver</button>
-              <button (click)="actionTriggered.emit({ action: 'delete', row })" class="text-red-400 hover:text-red-300">Borrar</button>
+              <button (click)="actionTriggered.emit({ action: 'view', row })"
+                      class="mr-3 text-[#45f884] font-bold font-monitor text-xs tracking-wider
+                             hover:text-[#4aff8f] hover:drop-shadow-[0_0_10px_rgba(69,248,132,0.7)]
+                             transition-all duration-150">
+                Ver
+              </button>
+              <button (click)="actionTriggered.emit({ action: 'delete', row })"
+                      class="text-[#f72585] font-bold font-monitor text-xs tracking-wider
+                             hover:text-[#ff3d95] hover:drop-shadow-[0_0_8px_rgba(247,37,133,0.6)]
+                             transition-all duration-150">
+                Borrar
+              </button>
             </td>
           </tr>
         }
