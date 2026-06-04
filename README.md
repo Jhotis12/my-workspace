@@ -1,59 +1,129 @@
-# MyWorkspace
+# MyWorkspace — UI Component Library + Demo App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.13.
+Angular workspace con una librería de componentes reutilizable (`ui-lib`) y una aplicación demo (`demo-app`) ambientada en el universo de **Rick & Morty**.
 
-## Development server
+## Tecnologías
 
-To start a local development server, run:
+- Angular 21+ (Standalone, Signals API, OnPush)
+- TypeScript strict
+- Tailwind CSS v3
+- Rick and Morty API
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Instalación y Ejecución
 
 ```bash
-ng generate component component-name
+npm install
+ng serve demo-app
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Estructura del Proyecto
 
-```bash
-ng generate --help
+```
+my-workspace/
+├── projects/
+│   ├── ui-lib/          ← Librería de componentes
+│   └── demo-app/        ← App demo que consume la librería
+├── angular.json
+├── package.json
+├── tailwind.config.js
+└── DEVELOPMENT_LOG.md
 ```
 
-## Building
+## Componentes de la Librería
 
-To build the project run:
+### `<ui-button>`
 
-```bash
-ng build
+| Input     | Tipo                                | Default     | Descripción                         |
+|-----------|-------------------------------------|-------------|-------------------------------------|
+| `label`   | `string` (required)                 | —           | Texto visible del botón             |
+| `variant` | `'primary' \| 'secondary' \| 'danger'` | `'primary'` | Estilo visual                       |
+| `size`    | `'sm' \| 'md' \| 'lg'`             | `'md'`      | Tamaño del botón                    |
+| `disabled`| `boolean`                           | `false`     | Bloquea la interacción              |
+| `loading` | `boolean`                           | `false`     | Muestra spinner y bloquea el click  |
+
+| Output    | Tipo     | Descripción                                   |
+|-----------|----------|-----------------------------------------------|
+| `clicked` | `void`   | Emite solo si no está disabled ni loading     |
+
+```html
+<ui-button label="Ver" variant="primary" size="sm" (clicked)="onView()"></ui-button>
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### `<ui-card>`
 
-## Running unit tests
+| Input     | Tipo                                      | Default    | Descripción                          |
+|-----------|-------------------------------------------|------------|--------------------------------------|
+| `title`   | `string` (required)                       | —          | Título del header                    |
+| `subtitle`| `string \| null`                          | `null`     | Subtítulo opcional                   |
+| `elevation`| `'flat' \| 'raised' \| 'outlined'`      | `'raised'` | Estilo visual del contenedor         |
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+| Output          | Tipo   | Descripción                          |
+|-----------------|--------|--------------------------------------|
+| `headerClicked` | `void` | Emite al hacer clic en el header     |
 
-```bash
-ng test
+| Slot         | Descripción                              |
+|--------------|------------------------------------------|
+| `ng-content` | Proyecta contenido arbitrario en el body |
+
+```html
+<ui-card title="Rick Sanchez" subtitle="Human / Alive" elevation="raised">
+  <p>Contenido proyectado</p>
+</ui-card>
 ```
 
-## Running end-to-end tests
+### `<ui-select>`
 
-For end-to-end (e2e) testing, run:
+| Input         | Tipo                  | Default            | Descripción                      |
+|---------------|-----------------------|--------------------|----------------------------------|
+| `options`     | `SelectOption[]`      | —                  | Lista de opciones { label, value }|
+| `label`       | `string`              | `''`               | Etiqueta sobre el select         |
+| `placeholder` | `string`              | `'Seleccione...'`  | Texto placeholder                |
+| `loading`     | `boolean`             | `false`            | Deshabilita mientras carga       |
+| `disabled`    | `boolean`             | `false`            | Bloquea la interacción           |
 
-```bash
-ng e2e
+| Model            | Tipo              | Descripción                          |
+|------------------|-------------------|--------------------------------------|
+| `[(value)]`      | `string \| null`  | Two-way binding del valor            |
+
+| Output            | Tipo           | Descripción                          |
+|-------------------|----------------|--------------------------------------|
+| `selectionChange` | `SelectOption` | Emite el objeto completo al cambiar  |
+
+```html
+<ui-select label="Recurso" [options]="myOptions" [(value)]="selectedValue"></ui-select>
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### `<ui-table>`
 
-## Additional Resources
+| Input          | Tipo                               | Default           | Descripción                         |
+|----------------|------------------------------------|-------------------|-------------------------------------|
+| `columns`      | `TableColumn[]` (required)         | —                 | Configuración de columnas           |
+| `rows`         | `T[]` (required, genérico)         | —                 | Datos a renderizar                  |
+| `loading`      | `boolean`                          | `false`           | Muestra skeleton rows               |
+| `emptyMessage` | `string`                           | `'No hay datos.'` | Mensaje cuando no hay datos         |
+| `errorMessage` | `string \| null`                   | `null`            | Mensaje de error visible en tabla   |
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+| Output            | Tipo                                      | Descripción                          |
+|-------------------|-------------------------------------------|--------------------------------------|
+| `actionTriggered` | `{ action: 'view' \| 'delete', row: T }`  | Emite acción del usuario             |
+
+```html
+<ui-table [columns]="cols" [rows]="data" [loading]="isLoading"
+          emptyMessage="No hay resultados"
+          (actionTriggered)="onAction($event)"></ui-table>
+```
+
+## Modelos de Datos
+
+Definidos en `projects/demo-app/src/app/models/rick-and-morty.ts`:
+
+- `Character` — personajes con id, name, status, species, type, gender, image, created
+- `Episode` — episodios con id, name, air_date, episode, characters[]
+- `Location` — ubicaciones con id, name, type, dimension, residents[]
+
+## Diseño Visual
+
+- Paleta inspirada en Rick & Morty con portal green `#45f884` como acento principal
+- Tipografías: Bangers (headings), Space Grotesk (body), JetBrains Mono (monitor)
+- Responsivo: panel lateral en desktop, overlay full-screen en mobile
+- Animaciones: portal spin, float, twinkle, pulse-glow, scan-beam, drift
