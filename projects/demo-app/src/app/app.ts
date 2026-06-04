@@ -1,4 +1,4 @@
-import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, signal, computed, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ApiService, ResourceType, StatusFilter } from './services/api';
 import { Character, Episode, Location, RecordUnion } from './models/rick-and-morty';
@@ -31,15 +31,33 @@ export class AppComponent {
     { label: 'Desconocido', value: 'unknown' }
   ];
 
-  tableColumns: TableColumn[] = [
-    { key: 'id', header: 'ID' },
-    { key: 'name', header: 'Nombre' },
-    { key: 'status', header: 'Estado' },
-    { key: 'species', header: 'Especie/Tipo' }
-  ];
+  tableColumns = computed<TableColumn[]>(() => {
+    const columnMap: Record<ResourceType, TableColumn[]> = {
+      character: [
+        { key: 'id', header: 'ID' },
+        { key: 'name', header: 'Nombre' },
+        { key: 'status', header: 'Estado' },
+        { key: 'species', header: 'Especie' }
+      ],
+      episode: [
+        { key: 'id', header: 'ID' },
+        { key: 'name', header: 'Nombre' },
+        { key: 'episode', header: 'Episodio' },
+        { key: 'air_date', header: 'Fecha de emisión' }
+      ],
+      location: [
+        { key: 'id', header: 'ID' },
+        { key: 'name', header: 'Nombre' },
+        { key: 'type', header: 'Tipo' },
+        { key: 'dimension', header: 'Dimensión' }
+      ]
+    };
+    return columnMap[this.apiService.activeResource()];
+  });
 
   /** Maneja el cambio de recurso en el select superior */
   onResourceChange(option: SelectOption): void {
+    this.selectedRecord.set(null);
     this.apiService.setResource(option.value as ResourceType);
   }
 

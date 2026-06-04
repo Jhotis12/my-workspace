@@ -63,7 +63,7 @@
 
       <!-- Subtitle compact -->
       <p class="text-slate-500 text-[10px] font-monitor tracking-wider hidden sm:block">
-        <span class="text-[#45f884]/70">&gt;</span> Prueba Técnica Frontend
+        <span class="text-[#45f884]/70">&gt;</span> Rick and Morty Explorer
         <span class="text-slate-600 mx-1">//</span>
         <span class="text-slate-500">Jhonatan Casta&ntilde;eda</span>
       </p>
@@ -113,7 +113,7 @@
         placeholder="Selecciona un estado..."
         [options]="statusOptions"
         [value]="apiService.activeStatus()"
-        [disabled]="apiService.loading()"
+        [disabled]="apiService.loading() || apiService.activeResource() !== 'character'"
         (selectionChange)="onStatusChange($event)">
       </ui-select>
     </div>
@@ -136,7 +136,7 @@
          style="border: 1px solid rgba(69, 248, 132, 0.25); background: rgba(18, 8, 42, 0.6);
                 box-shadow: 0 0 10px rgba(69, 248, 132, 0.2);">
       <ui-table class="block h-full"
-      [columns]="tableColumns"
+      [columns]="tableColumns()"
       [rows]="apiService.records()"
       [loading]="apiService.loading()"
       [errorMessage]="apiService.errorMessage()"
