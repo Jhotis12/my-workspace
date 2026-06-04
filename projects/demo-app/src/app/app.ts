@@ -1,26 +1,23 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ApiService, ResourceType, StatusFilter } from './services/api';
-
-// ¡Aquí importamos los 4 componentes que construiste en tu librería!
-import { UiButtonComponent, UiCardComponent, UiSelectComponent, UiTableComponent, SelectOption, TableColumn } from 'ui-lib';
+import { Character, Episode, Location, RecordUnion } from './models/rick-and-morty';
+import { UiSelectComponent, UiTableComponent, SelectOption, TableColumn, TableAction } from 'ui-lib';
+import { CharacterDetailComponent } from './character-detail/character-detail';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  // En el array 'imports' declaramos qué componentes vamos a usar en el HTML
-  imports: [CommonModule, UiButtonComponent, UiCardComponent, UiSelectComponent, UiTableComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [CommonModule, CharacterDetailComponent, UiSelectComponent, UiTableComponent],
   templateUrl: './app.html'
 })
 export class AppComponent {
-  // Inyectamos el cerebro de la aplicación (equivalente a usar un Context)
   apiService = inject(ApiService);
 
-  // Estado local para controlar el modal (equivalente a const [selected, setSelected] = useState(null))
-  selectedRecord = signal<any | null>(null);
+  /** Registro seleccionado para mostrar en el panel de detalle */
+  selectedRecord = signal<Character | Episode | Location | null>(null);
 
-  // --- CONFIGURACIÓN DE LOS COMPONENTES ---
-  
   resourceOptions: SelectOption[] = [
     { label: 'Personajes', value: 'character' },
     { label: 'Episodios', value: 'episode' },
@@ -41,26 +38,34 @@ export class AppComponent {
     { key: 'species', header: 'Especie/Tipo' }
   ];
 
-  // --- MANEJADORES DE EVENTOS ---
-
-  onResourceChange(option: SelectOption) {
+  /** Maneja el cambio de recurso en el select superior */
+  onResourceChange(option: SelectOption): void {
     this.apiService.setResource(option.value as ResourceType);
   }
 
-  onStatusChange(option: SelectOption) {
+  /** Maneja el cambio de filtro de estado */
+  onStatusChange(option: SelectOption): void {
     this.apiService.setStatusFilter(option.value as StatusFilter);
   }
 
-  onTableAction(event: { action: 'view' | 'delete'; row: any }) {
+  /** Maneja las acciones emitidas por la tabla (ver detalle / eliminar) */
+  onTableAction(event: TableAction<RecordUnion>): void {
     if (event.action === 'view') {
-      this.selectedRecord.set(event.row); // Abre el modal
+      this.selectedRecord.set(event.row);
     } else if (event.action === 'delete') {
-      alert(`Acción simulada: Eliminando a ${event.row.name}`); // Simula el borrado
+      const row = event.row as unknown as Record<string, unknown>;
+      const name = 'name' in row ? String(row['name'] ?? '') : '';
+      const id = row['id'] ?? '';
+      const confirmed = confirm(`¿Eliminar "${name}"? Esta acción es simulada.`);
+      if (confirmed) {
+        alert(`Registro #${id} eliminado (simulado)`);
+      }
     }
   }
 
-  closeModal() {
-    this.selectedRecord.set(null); // Cierra el modal
+  /** Cierra el panel de detalle */
+  closeModal(): void {
+    this.selectedRecord.set(null);
   }
 }
 
