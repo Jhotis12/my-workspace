@@ -35,4 +35,7 @@ Se utilizó para:
 2. **Panel de detalle genérico**: El detalle estaba hardcodeado para personajes. Se modificó para mostrar campos diferentes según el tipo de recurso (character/episode/location).
 3. **Eliminación de `any`**: Se requería tipado estricto. Se crearon interfaces en `models/rick-and-morty.ts` y se tiparon todos los signals y métodos.
 4. **Faltaba `loading` en ui-select**: Se agregó el input `loading` al componente y se vinculó al atributo `disabled` del select.
-5. **Publicación en npm**: La librería `ui-lib` se publicó en npm como `@jhotis12/ui-lib@^1.0.0`. El `package.json` ahora referencia la dependencia publicada, y el `tsconfig.json` mantiene el path alias `ui-lib` apuntando a `./dist/ui-lib` para desarrollo local.
+5. **Publicación en npm**: La librería `ui-lib` se publicó en npm como `@jhotis12/ui-lib@^1.0.0`. Se implementó un sistema de doble modo:
+   - **Modo npm (default)**: imports apuntan a `@jhotis12/ui-lib`, se resuelve desde `node_modules`. No requiere compilar la librería.
+   - **Modo local**: descomentar el path alias `@jhotis12/ui-lib: ["./dist/ui-lib"]` en `tsconfig.json` para usar el build local. Requiere `ng build ui-lib` primero.
+   - Las importaciones en el código siempre usan `from '@jhotis12/ui-lib'`; el toggle se hace exclusivamente en `tsconfig.json`.
