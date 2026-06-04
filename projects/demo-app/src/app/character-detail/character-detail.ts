@@ -1,4 +1,4 @@
-import { Component, input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, input, computed, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Character, Episode, Location } from '../models/rick-and-morty';
 import { ResourceType } from '../services/api';
@@ -19,6 +19,25 @@ export class CharacterDetailComponent {
   /** Tipo de recurso activo para determinar qué campos renderizar */
   resourceType = input<ResourceType>('character');
 
+  /** Subtítulo generado dinámicamente según el tipo de recurso */
+  subtitle = computed(() => {
+    const record = this.record();
+    const type = this.resourceType();
+    if (!record) return '';
+    if (type === 'character') {
+      const status = this.getString(record, 'status');
+      const species = this.getString(record, 'species');
+      return status && species ? `${status} · ${species}` : status || species || '';
+    }
+    if (type === 'episode') {
+      return this.getString(record, 'episode');
+    }
+    if (type === 'location') {
+      return this.getString(record, 'type') || 'Ubicación';
+    }
+    return '';
+  });
+
   /** Obtiene el valor de un campo del registro como string */
   getString(record: Character | Episode | Location | null, field: string): string {
     if (!record) return '';
@@ -31,6 +50,20 @@ export class CharacterDetailComponent {
     if (!record) return null;
     const val = (record as unknown as Record<string, unknown>)[field];
     return typeof val === 'string' && val ? val : null;
+  }
+
+  /** Formatea una fecha ISO a formato legible en español */
+  formatDate(record: Character | Episode | Location | null, field: string): string {
+    if (!record) return '';
+    const val = (record as unknown as Record<string, unknown>)[field];
+    if (!val) return '';
+    const d = new Date(String(val));
+    if (isNaN(d.getTime())) return String(val);
+    return d.toLocaleDateString('es-ES', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
   }
 
   /** Obtiene la longitud de un campo array del registro */
