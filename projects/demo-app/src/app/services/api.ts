@@ -44,6 +44,7 @@ export class ApiService {
     this.fetchData();
   }
 
+  /** Obtiene los datos del recurso activo desde la API, aplicando el filtro de estado si existe */
   private fetchData(): void {
     this.loading.set(true);
     this.errorMessage.set(null);
