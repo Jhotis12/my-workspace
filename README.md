@@ -22,6 +22,40 @@ La librería de componentes también está publicada en npm como **[@jhotis12/ui
 npm install @jhotis12/ui-lib
 ```
 
+## Modos de Ejecución
+
+El workspace soporta dos modos para consumir la librería, controlados desde `tsconfig.json`:
+
+### Modo npm (por defecto)
+Usa el paquete publicado en `node_modules/@jhotis12/ui-lib`. No requiere compilar la librería localmente.
+
+```bash
+npm run dev          # Inicia el servidor directamente
+npm run build:npm    # Compila solo la app demo
+```
+
+**tsconfig.json:** mantén comentada la línea del path alias:
+```jsonc
+"paths": {
+  // @jhotis12/ui-lib: ["./dist/ui-lib"]
+}
+```
+
+### Modo local
+Usa el build local de la librería. Útil para desarrollar y probar cambios en los componentes sin publicar.
+
+```bash
+npm run build        # Compila ui-lib + demo-app
+npm run dev:local    # (o: ng build ui-lib --watch + ng serve en dos terminales)
+```
+
+**tsconfig.json:** descomenta la línea del path alias:
+```jsonc
+"paths": {
+  "@jhotis12/ui-lib": ["./dist/ui-lib"]
+}
+```
+
 ## Estructura del Proyecto
 
 ```
