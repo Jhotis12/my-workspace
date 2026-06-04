@@ -1,0 +1,95 @@
+<ui-card [title]="getString(record(), 'name')"
+         subtitle=""
+         elevation="raised">
+  <div class="flex flex-col gap-4">
+
+    @if (resourceType() === 'character') {
+      @if (getImageUrl(record(), 'image')) {
+        <div class="relative rounded-xl overflow-hidden"
+             style="box-shadow: 0 0 12px rgba(69, 248, 132, 0.35);">
+          <div class="absolute inset-0 rounded-xl border border-[#45f884]/30 pointer-events-none"></div>
+          <img [src]="getImageUrl(record(), 'image')" alt="" class="w-full">
+        </div>
+      }
+    }
+
+    @if (resourceType() === 'character') {
+      <div class="text-sm space-y-2.5 p-4 rounded-lg font-monitor"
+           style="background: rgba(10, 10, 26, 0.9); border: 1px solid rgba(69, 248, 132, 0.2);">
+        <div class="flex justify-between">
+          <span class="text-[#45f884]/50 text-[10px] tracking-[0.2em] uppercase">ID</span>
+          <span class="text-slate-200">{{ getString(record(), 'id') }}</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-[#45f884]/50 text-[10px] tracking-[0.2em] uppercase">Especie</span>
+          <span class="text-slate-300">{{ getString(record(), 'species') || 'N/A' }}</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-[#45f884]/50 text-[10px] tracking-[0.2em] uppercase">Estado</span>
+          <span class="text-slate-300">{{ getString(record(), 'status') || 'N/A' }}</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-[#45f884]/50 text-[10px] tracking-[0.2em] uppercase">Tipo</span>
+          <span class="text-slate-300">{{ getString(record(), 'type') || 'Desconocido' }}</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-[#45f884]/50 text-[10px] tracking-[0.2em] uppercase">Género</span>
+          <span class="text-slate-300">{{ getString(record(), 'gender') || 'N/A' }}</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-[#45f884]/50 text-[10px] tracking-[0.2em] uppercase">Creación</span>
+          <span class="text-slate-300">{{ getString(record(), 'created') }}</span>
+        </div>
+      </div>
+    } @else if (resourceType() === 'episode') {
+      <div class="text-sm space-y-2.5 p-4 rounded-lg font-monitor"
+           style="background: rgba(10, 10, 26, 0.9); border: 1px solid rgba(69, 248, 132, 0.2);">
+        <div class="flex justify-between">
+          <span class="text-[#45f884]/50 text-[10px] tracking-[0.2em] uppercase">ID</span>
+          <span class="text-slate-200">{{ getString(record(), 'id') }}</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-[#45f884]/50 text-[10px] tracking-[0.2em] uppercase">Episodio</span>
+          <span class="text-slate-300">{{ getString(record(), 'episode') || 'N/A' }}</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-[#45f884]/50 text-[10px] tracking-[0.2em] uppercase">Fecha de emisión</span>
+          <span class="text-slate-300">{{ getString(record(), 'air_date') || 'N/A' }}</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-[#45f884]/50 text-[10px] tracking-[0.2em] uppercase">Personajes</span>
+          <span class="text-slate-300">{{ getArrayLength(record(), 'characters') }}</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-[#45f884]/50 text-[10px] tracking-[0.2em] uppercase">Creación</span>
+          <span class="text-slate-300">{{ getString(record(), 'created') }}</span>
+        </div>
+      </div>
+    } @else if (resourceType() === 'location') {
+      <div class="text-sm space-y-2.5 p-4 rounded-lg font-monitor"
+           style="background: rgba(10, 10, 26, 0.9); border: 1px solid rgba(69, 248, 132, 0.2);">
+        <div class="flex justify-between">
+          <span class="text-[#45f884]/50 text-[10px] tracking-[0.2em] uppercase">ID</span>
+          <span class="text-slate-200">{{ getString(record(), 'id') }}</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-[#45f884]/50 text-[10px] tracking-[0.2em] uppercase">Tipo</span>
+          <span class="text-slate-300">{{ getString(record(), 'type') || 'Desconocido' }}</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-[#45f884]/50 text-[10px] tracking-[0.2em] uppercase">Dimensión</span>
+          <span class="text-slate-300">{{ getString(record(), 'dimension') || 'N/A' }}</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-[#45f884]/50 text-[10px] tracking-[0.2em] uppercase">Residentes</span>
+          <span class="text-slate-300">{{ getArrayLength(record(), 'residents') }}</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-[#45f884]/50 text-[10px] tracking-[0.2em] uppercase">Creación</span>
+          <span class="text-slate-300">{{ getString(record(), 'created') }}</span>
+        </div>
+      </div>
+    }
+
+  </div>
+</ui-card>
