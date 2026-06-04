@@ -7,21 +7,26 @@ import { Component, input, output, computed, ChangeDetectionStrategy } from '@an
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class UiCardComponent {
+
+  /** Título de la card */
   title = input.required<string>();
-  // Permite que el subtítulo sea nulo si no se necesita
-  subtitle = input<string | null>(null); 
+
+  /** Subtítulo opcional bajo el título */
+  subtitle = input<string | null>(null);
+
+  /** Estilo visual del contenedor: flat, raised (con glow), outlined */
   elevation = input<'flat' | 'raised' | 'outlined'>('raised');
 
-  // Emite un evento si el usuario hace clic en el encabezado de la tarjeta
+  /** Emite al hacer clic en el header de la card */
   headerClicked = output<void>();
 
-  // Generación reactiva de estilos basada en el input de elevation
+  /** Clases de Tailwind calculadas según elevation */
   cardClass = computed(() => {
-    const base = 'rounded-lg overflow-hidden bg-slate-900 text-slate-100 border border-slate-800';
+    const base = 'rounded-xl overflow-hidden text-slate-100 border';
     const elevations = {
       flat: 'shadow-none border-transparent',
-      raised: 'shadow-lg',
-      outlined: 'border-green-500/30'
+      raised: 'shadow-[0_0_30px_rgba(69,248,132,0.3)] border-[#45f884]/35 bg-[#12082a] animate-pulse-glow',
+      outlined: 'border-[#45f884]/45 bg-[#0d0d24]',
     };
     return `${base} ${elevations[this.elevation()]}`;
   });
