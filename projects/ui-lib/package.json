@@ -1,6 +1,6 @@
 {
-  "name": "ui-lib",
-  "version": "0.0.1",
+  "name": "@jhotis12/ui-lib",
+  "version": "1.0.1",
   "peerDependencies": {
     "@angular/common": "^21.2.0",
     "@angular/core": "^21.2.0"
