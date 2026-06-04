@@ -1,18 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { UiSelect } from './ui-select';
+import { UiSelectComponent } from './ui-select';
 
-describe('UiSelect', () => {
-  let component: UiSelect;
-  let fixture: ComponentFixture<UiSelect>;
+describe('UiSelectComponent', () => {
+  let component: UiSelectComponent;
+  let fixture: ComponentFixture<UiSelectComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [UiSelect],
+      imports: [UiSelectComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(UiSelect);
+    fixture = TestBed.createComponent(UiSelectComponent);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('options', [{ label: 'Opt 1', value: '1' }]);
     await fixture.whenStable();
   });
 

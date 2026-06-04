@@ -1,18 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { UiCard } from './ui-card';
+import { UiCardComponent } from './ui-card';
 
-describe('UiCard', () => {
-  let component: UiCard;
-  let fixture: ComponentFixture<UiCard>;
+describe('UiCardComponent', () => {
+  let component: UiCardComponent;
+  let fixture: ComponentFixture<UiCardComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [UiCard],
+      imports: [UiCardComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(UiCard);
+    fixture = TestBed.createComponent(UiCardComponent);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('title', 'Test Title');
     await fixture.whenStable();
   });
 
