@@ -16,6 +16,12 @@ npm install
 ng serve demo-app
 ```
 
+La librería de componentes también está publicada en npm como **[@jhotis12/ui-lib](https://www.npmjs.com/package/@jhotis12/ui-lib)** y puede instalarse directamente en otros proyectos:
+
+```bash
+npm install @jhotis12/ui-lib
+```
+
 ## Estructura del Proyecto
 
 ```
@@ -120,6 +126,10 @@ Definidos en `projects/demo-app/src/app/models/rick-and-morty.ts`:
 - `Character` — personajes con id, name, status, species, type, gender, image, created
 - `Episode` — episodios con id, name, air_date, episode, characters[]
 - `Location` — ubicaciones con id, name, type, dimension, residents[]
+
+## Publicación en npm
+
+La librería `ui-lib` está publicada como `@jhotis12/ui-lib@^1.0.0`. El workspace la consume tanto desde el `package.json` como dependencia publicada, como desde el build local mediante el path alias en `tsconfig.json` (`"ui-lib": ["./dist/ui-lib"]`).
 
 ## Diseño Visual
 
