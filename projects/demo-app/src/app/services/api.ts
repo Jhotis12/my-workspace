@@ -53,7 +53,7 @@ export class ApiService {
     let url = `${this.baseUrl}/${this.activeResource()}`;
 
     if (this.activeStatus() !== '') {
-      url += `/?status=${this.activeStatus()}`;
+      url += `?status=${this.activeStatus()}`;
     }
 
     this.http.get<ApiResponse<Character | Episode | Location>>(url).subscribe({
