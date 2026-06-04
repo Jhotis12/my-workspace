@@ -5,27 +5,43 @@ export interface TableColumn {
   header: string;
 }
 
+export interface TableAction<T> {
+  action: 'view' | 'delete';
+  row: T;
+}
+
 @Component({
   selector: 'ui-table',
   standalone: true,
   templateUrl: './ui-table.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-// USO DE TIPOS GENÉRICOS (<T>): 
-// Esto hace que la tabla sea "agnóstica" al negocio. La tabla no sabe si va a 
-// renderizar Personajes de Rick and Morty o Usuarios de un banco. 
-// Solo sabe que recibe un array de objetos "T".
-export class UiTableComponent<T extends Record<string, any>> {
-  
-  columns = input.required<TableColumn[]>(); // Configuración de las columnas
-  rows = input.required<T[]>();              // Los datos a renderizar
+export class UiTableComponent<T> {
+
+  /** Configuración de las columnas a renderizar */
+  columns = input.required<TableColumn[]>();
+
+  /** Datos genéricos a renderizar en las filas */
+  rows = input.required<T[]>();
+
+  /** Muestra skeleton rows mientras carga */
   loading = input<boolean>(false);
+
+  /** Mensaje cuando no hay datos */
   emptyMessage = input<string>('No hay datos.');
+
+  /** Mensaje de error, si existe */
   errorMessage = input<string | null>(null);
 
-  // Emite un evento compuesto indicando qué acción se clickeó y sobre qué fila exacta
-  actionTriggered = output<{ action: 'view' | 'delete'; row: T }>();
+  /** Emite la acción del usuario (view/delete) junto con la fila correspondiente */
+  actionTriggered = output<TableAction<T>>();
 
-  // Genera un array falso de 5 elementos para poder iterar y dibujar los "Skeletons" de carga
-  getSkeletonRows() { return Array(5).fill(0); }
+  /** Genera un array para iterar y dibujar los skeletons de carga */
+  getSkeletonRows(): number[] { return Array(5).fill(0); }
+
+  /** Obtiene el valor de una celda como string para mostrarlo en la tabla */
+  getCellValue(row: T, key: string): string {
+    const value = (row as unknown as Record<string, unknown>)[key];
+    return value != null ? String(value) : '';
+  }
 }
