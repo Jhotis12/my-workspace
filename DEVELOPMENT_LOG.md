@@ -73,4 +73,57 @@ Se utilizó para:
 - Se corrigieron imports en los spec files de la librería (los nombres de clase habían cambiado) y se eliminó `ui-lib.spec.ts` que referenciaba un componente eliminado.
    - **Modo npm (default)**: imports apuntan a `@jhotis12/ui-lib`, se resuelve desde `node_modules`. No requiere compilar la librería.
    - **Modo local**: descomentar el path alias `@jhotis12/ui-lib: ["./dist/ui-lib"]` en `tsconfig.json` para usar el build local. Requiere `ng build ui-lib` primero.
-   - Las importaciones en el código siempre usan `from '@jhotis12/ui-lib'`; el toggle se hace exclusivamente en `tsconfig.json`.
+    - Las importaciones en el código siempre usan `from '@jhotis12/ui-lib'`; el toggle se hace exclusivamente en `tsconfig.json`.
+
+## Actualizaciones Posteriores
+
+### Columnas dinámicas por recurso
+- `tableColumns` en `app.ts` cambió de array estático a `computed` signal que retorna distintas columnas según el recurso activo (character: id, name, status, species; episode: id, name, episode, air_date; location: id, name, type, dimension).
+
+### Filtro de status contextual
+- El filtro de estado se deshabilita (`disabled`) cuando el recurso activo no es `character`, ya que el campo `status` solo existe en personajes.
+
+### Subtítulo dinámico en panel de detalle
+- `character-detail.ts` ahora genera un `subtitle` computado según el tipo de recurso: `"Alive · Human"` para personajes, `"S01E01"` para episodios, `"Planet"` para ubicaciones.
+
+### Transiciones suaves en carga
+- Se agregó keyframe `fade-in` (0 → 1 opacidad) a `tailwind.config.js`.
+- **Imagen de personaje**: skeleton pulsing (`animate-pulse`) como placeholder mientras carga, con la imagen superpuesta y fade-in (`animate-fade-in`) al aparecer.
+- **Filas de tabla**: cada fila de datos tiene `animate-fade-in` con stagger de 40ms por fila (`animation-delay`), logrando una aparición secuencial sutil.
+
+### Correcciones
+- **Reseteo de panel al cambiar recurso**: `onResourceChange` en `app.ts` ahora limpia `selectedRecord` antes de cambiar, evitando que quede información huérfana.
+- **Formato de fechas**: se agregó `formatDate()` en `character-detail.ts` que convierte ISO 8601 (`2017-11-04T18:48:46.250Z`) a formato legible español (`4 de noviembre de 2017`).
+- **URL query parameter**: se corrigió `?/status=` → `?status=` en `api.ts`.
+- **Dependencia huérfana**: se eliminó `pdf-parse` de `package.json` (no se utilizaba).
+- **Header formal**: se reemplazó "Prueba Técnica Frontend" por "Rick and Morty Explorer" en `app.html`.
+
+## Resultados de Pruebas (Actualizado)
+
+### ui-lib (4 archivos · 9 pruebas)
+*Sin cambios — mismas 9 pruebas que en la versión anterior.*
+
+| Archivo | Prueba | Resultado |
+|---------|--------|-----------|
+| `ui-button.spec.ts` | Debería mostrar el texto del label | ✅ |
+| `ui-button.spec.ts` | Debería emitir `clicked` cuando no está deshabilitado ni cargando | ✅ |
+| `ui-button.spec.ts` | No debería emitir `clicked` cuando está deshabilitado | ✅ |
+| `ui-button.spec.ts` | No debería emitir `clicked` cuando está cargando | ✅ |
+| `ui-button.spec.ts` | Debería mostrar spinner cuando loading=true | ✅ |
+| `ui-button.spec.ts` | Debería aplicar clase de variant danger | ✅ |
+| `ui-card.spec.ts` | Debería crearse | ✅ |
+| `ui-select.spec.ts` | Debería crearse | ✅ |
+| `ui-table.spec.ts` | Debería crearse | ✅ |
+
+### demo-app (2 archivos · 5 pruebas)
+*Sin cambios — mismas 5 pruebas que en la versión anterior.*
+
+| Archivo | Prueba | Resultado |
+|---------|--------|-----------|
+| `app.spec.ts` | Debería crear la app | ✅ |
+| `app.spec.ts` | Debería renderizar el título "RICK AND MORTY" | ✅ |
+| `api.spec.ts` | Debería crearse | ✅ |
+| `api.spec.ts` | Debería obtener personajes al inicializar | ✅ |
+| `api.spec.ts` | Debería establecer mensaje de error en fallo HTTP | ✅ |
+
+**Total: 6 archivos · 14 pruebas · 100% pasan ✅**

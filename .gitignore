@@ -68,3 +68,6 @@ Desktop.ini
 # Misc generated
 .nyc_output/
 *.tsbuildinfo
+
+# Project specification PDF (internal reference only)
+prueba-tecnica-frontend.pdf
