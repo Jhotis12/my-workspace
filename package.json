@@ -4,8 +4,8 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build ui-lib && ng build demo-app",
-    "build:npm": "ng build demo-app",
+    "build": "ng build demo-app",
+    "build:local": "ng build ui-lib && ng build demo-app",
     "dev": "ng serve",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
