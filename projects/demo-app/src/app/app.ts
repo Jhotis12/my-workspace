@@ -2,7 +2,7 @@ import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/cor
 import { CommonModule } from '@angular/common';
 import { ApiService, ResourceType, StatusFilter } from './services/api';
 import { Character, Episode, Location, RecordUnion } from './models/rick-and-morty';
-import { UiSelectComponent, UiTableComponent, SelectOption, TableColumn, TableAction } from 'ui-lib';
+import { UiSelectComponent, UiTableComponent, SelectOption, TableColumn, TableAction } from '@jhotis12/ui-lib';
 import { CharacterDetailComponent } from './character-detail/character-detail';
 
 @Component({

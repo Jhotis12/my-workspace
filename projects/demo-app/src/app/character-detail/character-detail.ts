@@ -2,7 +2,7 @@ import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Character, Episode, Location } from '../models/rick-and-morty';
 import { ResourceType } from '../services/api';
-import { UiCardComponent } from 'ui-lib';
+import { UiCardComponent } from '@jhotis12/ui-lib';
 
 @Component({
   selector: 'character-detail',
