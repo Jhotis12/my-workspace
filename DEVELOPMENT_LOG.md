@@ -2,7 +2,7 @@
 
 ## Estructura del Proyecto
 
-Se creó un Angular workspace con dos projects: `ui-lib` (librería de componentes) y `demo-app` (aplicación demo que consume la librería).
+Se creó con Angular CLI siguiendo la docuentación recomendada en el PDF, con dos projects: `ui-lib` (librería de componentes) y `demo-app` (aplicación demo que consume la librería).
 
 ## Decisiones Técnicas
 
@@ -10,12 +10,12 @@ Se creó un Angular workspace con dos projects: `ui-lib` (librería de component
 - Se usa Signals API (`input()`, `output()`, `model()`) en lugar de decoradores `@Input`/`@Output`
 - Prefijo consistente `ui-` para todos los selectores de componentes
 - Tailwind CSS v3 para estilos, con animaciones definidas en `tailwind.config.js`
-- Diseño visual inspirado en Rick & Morty: portal green `#45f884` como color principal
+- Diseño visual inspirado en Rick & Morty
 - Panel lateral en desktop, overlay full-screen en mobile
 
 ## Uso de Herramientas de IA
 
-### Claude (opencode)
+### Big Pickle(opencode)
 Se utilizó para:
 - Refactorizar el código para separar responsabilidades en archivos más pequeños
 - Agregar tipado estricto (interfaces Character, Episode, Location) eliminando usos de `any`
@@ -26,8 +26,13 @@ Se utilizó para:
 
 ### Decisiones con IA
 - Se aceptó la creación de interfaces específicas para Character, Episode y Location para eliminar `any`
-- Se aceptó modificar los tests rotos para que reflejen el contenido real de la app
+- Se aceptó modificar los tests para que reflejen el contenido real de la app
 - Se aceptó la eliminación de archivos CSS vacíos y del componente placeholder `UiLib`
+  
+### Decisiones con IA (auditoría)
+- Se **rechazó** refactorizar `character-detail.ts` para eliminar el cast `unknown as Record<string, unknown>` porque el componente ya cumple con `strict: true` (no usa `any`) y la naturaleza genérica del renderizado de campos dinámicos lo requiere.
+- Se **rechazó** eliminar `headerClicked` de ui-card, `selectionChange` de ui-select y cambiar los tipos de acción de ui-table, porque están explícitamente definidos en los requisitos.
+- Se **aceptó** marcar métodos internos como `protected` para mejorar el encapsulamiento.
 
 ## Retos y Soluciones
 
@@ -65,32 +70,6 @@ Se utilizó para:
 
 **Total: 6 archivos · 14 pruebas · 100% pasan ✅**
 
-### Auditoría de código y correcciones
-
-Se realizó una auditoría completa del código fuente enfocada en malas prácticas, escalabilidad y adherencia a los requisitos del proyecto. Se corrigieron los siguientes hallazgos:
-
-| Área | Problema | Corrección |
-|------|----------|------------|
-| Rendimiento | `(mouseenter)="0"` en filas de tabla disparaba change detection en cada hover | Eliminados los handlers; hover manejado con CSS puro |
-| Rendimiento | `track $index` en listas de tabla causaba re-render completo en cada cambio | Reemplazado por `trackById` usando el `id` único del registro |
-| Rendimiento | Suscripciones HTTP no se cancelaban al cambiar de recurso rápido | `fetchSubscription?.unsubscribe()` antes de cada nueva petición + `DestroyRef` cleanup |
-| Accesibilidad | `<th>` sin `scope`, `<label>` sin `for`, botón sin `aria-busy`, modal sin `role="dialog"` | Agregados atributos ARIA correspondientes |
-| Accesibilidad | Animaciones infinitas sin respetar `prefers-reduced-motion` | Media query en `styles.css` desactiva animaciones cuando el usuario lo prefiere |
-| Mantenibilidad | Color `#45f884` hardcodeado en 60+ lugares | Tokens semánticos en `tailwind.config.js`: `portal-green`, `portal-blue`, etc. |
-| API pública | Métodos de template expuestos como públicos | Marcados como `protected` para ocultar detalles de implementación |
-
-### Uso de Herramientas de IA (auditoría)
-
-Se utilizó opencode (Claude) para:
-- Analizar el código fuente en busca de malas prácticas, rendimiento y accesibilidad (48 hallazgos iniciales)
-- Contrastar cada hallazgo contra los requisitos documentados del proyecto para eliminar falsos positivos
-- Implementar las correcciones priorizadas: rendimiento (mouseenter, track, suscripciones), accesibilidad (ARIA, reduced-motion), y mantenibilidad (colores semánticos, protected methods)
-- Generar commits atómicos con mensajes convencionales
-
-### Decisiones con IA (auditoría)
-- Se **rechazó** refactorizar `character-detail.ts` para eliminar el cast `unknown as Record<string, unknown>` porque el componente ya cumple con `strict: true` (no usa `any`) y la naturaleza genérica del renderizado de campos dinámicos lo requiere.
-- Se **rechazó** eliminar `headerClicked` de ui-card, `selectionChange` de ui-select y cambiar los tipos de acción de ui-table, porque están explícitamente definidos en los requisitos.
-- Se **aceptó** marcar métodos internos como `protected` para mejorar el encapsulamiento.
 
 ### Notas sobre las pruebas
 - Framework: **Vitest** v4.1.8 (configurado en `tsconfig.spec.json` con `"types": ["vitest/globals"]`)
@@ -125,32 +104,5 @@ Se utilizó opencode (Claude) para:
 - **Dependencia huérfana**: se eliminó `pdf-parse` de `package.json` (no se utilizaba).
 - **Header formal**: se reemplazó "Prueba Técnica Frontend" por "Rick and Morty Explorer" en `app.html`.
 
-## Resultados de Pruebas (Actualizado)
 
-### ui-lib (4 archivos · 9 pruebas)
-*Sin cambios — mismas 9 pruebas que en la versión anterior.*
 
-| Archivo | Prueba | Resultado |
-|---------|--------|-----------|
-| `ui-button.spec.ts` | Debería mostrar el texto del label | ✅ |
-| `ui-button.spec.ts` | Debería emitir `clicked` cuando no está deshabilitado ni cargando | ✅ |
-| `ui-button.spec.ts` | No debería emitir `clicked` cuando está deshabilitado | ✅ |
-| `ui-button.spec.ts` | No debería emitir `clicked` cuando está cargando | ✅ |
-| `ui-button.spec.ts` | Debería mostrar spinner cuando loading=true | ✅ |
-| `ui-button.spec.ts` | Debería aplicar clase de variant danger | ✅ |
-| `ui-card.spec.ts` | Debería crearse | ✅ |
-| `ui-select.spec.ts` | Debería crearse | ✅ |
-| `ui-table.spec.ts` | Debería crearse | ✅ |
-
-### demo-app (2 archivos · 5 pruebas)
-*Sin cambios — mismas 5 pruebas que en la versión anterior.*
-
-| Archivo | Prueba | Resultado |
-|---------|--------|-----------|
-| `app.spec.ts` | Debería crear la app | ✅ |
-| `app.spec.ts` | Debería renderizar el título "RICK AND MORTY" | ✅ |
-| `api.spec.ts` | Debería crearse | ✅ |
-| `api.spec.ts` | Debería obtener personajes al inicializar | ✅ |
-| `api.spec.ts` | Debería establecer mensaje de error en fallo HTTP | ✅ |
-
-**Total: 6 archivos · 14 pruebas · 100% pasan ✅**
