@@ -4,12 +4,13 @@ import { ApiService, ResourceType, StatusFilter } from './services/api';
 import { Character, Episode, Location, RecordUnion } from './models/rick-and-morty';
 import { UiSelectComponent, UiTableComponent, SelectOption, TableColumn, TableAction } from '@jhotis12/ui-lib';
 import { CharacterDetailComponent } from './character-detail/character-detail';
+import { StarFieldComponent } from './star-field/star-field';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, CharacterDetailComponent, UiSelectComponent, UiTableComponent],
+  imports: [CommonModule, CharacterDetailComponent, UiSelectComponent, UiTableComponent, StarFieldComponent],
   templateUrl: './app.html'
 })
 export class AppComponent {
@@ -17,6 +18,9 @@ export class AppComponent {
 
   /** Registro seleccionado para mostrar en el panel de detalle */
   selectedRecord = signal<Character | Episode | Location | null>(null);
+
+  /** Objetivo de eliminación pendiente de confirmación */
+  deleteConfirmTarget = signal<TableAction<RecordUnion> | null>(null);
 
   resourceOptions: SelectOption[] = [
     { label: 'Personajes', value: 'character' },
@@ -71,14 +75,22 @@ export class AppComponent {
     if (event.action === 'view') {
       this.selectedRecord.set(event.row);
     } else if (event.action === 'delete') {
-      const row = event.row as unknown as Record<string, unknown>;
-      const name = 'name' in row ? String(row['name'] ?? '') : '';
-      const id = row['id'] ?? '';
-      const confirmed = confirm(`¿Eliminar "${name}"? Esta acción es simulada.`);
-      if (confirmed) {
-        alert(`Registro #${id} eliminado (simulado)`);
-      }
+      this.deleteConfirmTarget.set(event);
     }
+  }
+
+  /** Confirma la eliminación tras el modal */
+  confirmDelete(target: TableAction<RecordUnion>): void {
+    this.deleteConfirmTarget.set(null);
+    const row = target.row as unknown as Record<string, unknown>;
+    const id = row['id'] ?? '';
+    alert(`Registro #${id} eliminado (simulado)`);
+  }
+
+  /** Obtiene el nombre del registro para mostrar en el modal */
+  getRowName(target: TableAction<RecordUnion>): string {
+    const row = target.row as unknown as Record<string, unknown>;
+    return 'name' in row ? String(row['name'] ?? '') : '';
   }
 
   /** Cierra el panel de detalle */
