@@ -5,9 +5,9 @@
       <tr class="border-b text-xs font-monitor font-bold text-[#45f884]/80 uppercase tracking-[0.15em]"
           style="border-color: rgba(69, 248, 132, 0.2); background: rgb(10, 10, 26);">
         @for (col of columns(); track col.key) {
-          <th class="p-4 text-slate-300">{{ col.header }}</th>
+          <th scope="col" class="p-4 text-slate-300">{{ col.header }}</th>
         }
-        <th class="p-4 text-right text-slate-300">Acciones</th>
+        <th scope="col" class="p-4 text-right text-slate-300">Acciones</th>
       </tr>
     </thead>
 
@@ -41,11 +41,11 @@
       } 
       
       @else {
-        @for (row of rows(); track $index) {
+        @for (row of rows(); track trackById($index, row)) {
           <tr class="transition-colors duration-150 animate-fade-in"
               style="border-color: rgba(69, 248, 132, 0.08); animation-delay: {{ $index * 40 }}ms; animation-fill-mode: backwards;"
               [style.background]="$index % 2 === 1 ? 'rgba(69, 248, 132, 0.02)' : 'transparent'"
-              (mouseenter)="0" (mouseleave)="0"
+
               [class.hover:bg-[#45f884]/[0.04]]="true">
             
             @for (col of columns(); track col.key) {

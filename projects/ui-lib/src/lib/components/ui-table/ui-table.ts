@@ -36,11 +36,16 @@ export class UiTableComponent<T> {
   /** Emite la acción del usuario (view/delete) junto con la fila correspondiente */
   actionTriggered = output<TableAction<T>>();
 
+  /** Track by unique id para optimizar el renderizado de listas */
+  trackById(index: number, row: T): unknown {
+    return (row as unknown as Record<string, unknown>)['id'] ?? index;
+  }
+
   /** Genera un array para iterar y dibujar los skeletons de carga */
-  getSkeletonRows(): number[] { return Array(5).fill(0); }
+  protected getSkeletonRows(): number[] { return Array(5).fill(0); }
 
   /** Obtiene el valor de una celda como string para mostrarlo en la tabla */
-  getCellValue(row: T, key: string): string {
+  protected getCellValue(row: T, key: string): string {
     const value = (row as unknown as Record<string, unknown>)[key];
     return value != null ? String(value) : '';
   }
