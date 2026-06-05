@@ -1,5 +1,6 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, inject, signal, DestroyRef } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Subscription } from 'rxjs';
 import { Character, Episode, Location, ApiResponse } from '../models/rick-and-morty';
 
 export type ResourceType = 'character' | 'episode' | 'location';
@@ -10,6 +11,8 @@ export type StatusFilter = 'Alive' | 'Dead' | 'unknown' | '';
 })
 export class ApiService {
   private http = inject(HttpClient);
+  private destroyRef = inject(DestroyRef);
+  private fetchSubscription?: Subscription;
   private baseUrl = 'https://rickandmortyapi.com/api';
 
   /** Recurso activo seleccionado en el filtro */
@@ -46,6 +49,7 @@ export class ApiService {
 
   /** Obtiene los datos del recurso activo desde la API, aplicando el filtro de estado si existe */
   private fetchData(): void {
+    this.fetchSubscription?.unsubscribe();
     this.loading.set(true);
     this.errorMessage.set(null);
     this.records.set([]);
@@ -56,7 +60,7 @@ export class ApiService {
       url += `?status=${this.activeStatus()}`;
     }
 
-    this.http.get<ApiResponse<Character | Episode | Location>>(url).subscribe({
+    this.fetchSubscription = this.http.get<ApiResponse<Character | Episode | Location>>(url).subscribe({
       next: (response) => {
         this.records.set(response.results || []);
         this.loading.set(false);
@@ -70,5 +74,7 @@ export class ApiService {
         this.loading.set(false);
       }
     });
+
+    this.destroyRef.onDestroy(() => this.fetchSubscription?.unsubscribe());
   }
 }
