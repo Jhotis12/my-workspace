@@ -21,7 +21,7 @@ export class UiCardComponent {
   headerClicked = output<void>();
 
   /** Clases de Tailwind calculadas según elevation */
-  cardClass = computed(() => {
+  protected cardClass = computed(() => {
     const base = 'rounded-xl overflow-hidden text-slate-100 border';
     const elevations = {
       flat: 'shadow-none border-transparent',

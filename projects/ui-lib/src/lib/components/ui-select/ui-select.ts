@@ -13,6 +13,9 @@ export interface SelectOption {
 })
 export class UiSelectComponent {
 
+  /** ID único para asociar label con select */
+  protected selectId = `ui-select-${crypto.randomUUID().slice(0, 8)}`;
+
   /** Lista de opciones disponibles */
   options = input.required<SelectOption[]>();
 
@@ -38,17 +41,17 @@ export class UiSelectComponent {
   isFocused = signal(false);
 
   /** Marca el foco al entrar en el select */
-  onFocus(): void {
+  protected onFocus(): void {
     this.isFocused.set(true);
   }
 
   /** Marca la pérdida de foco al salir del select */
-  onBlur(): void {
+  protected onBlur(): void {
     this.isFocused.set(false);
   }
 
   /** Maneja el cambio de selección y emite el valor y la opción completa */
-  onSelectChange(event: Event): void {
+  protected onSelectChange(event: Event): void {
     const selectElement = event.target as HTMLSelectElement;
     this.value.set(selectElement.value);
 

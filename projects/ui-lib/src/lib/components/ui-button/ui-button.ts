@@ -46,7 +46,7 @@ export class UiButtonComponent {
   });
 
   /** Maneja el clic y solo emite si el botón está habilitado */
-  handleClick(): void {
+  protected handleClick(): void {
     if (!this.disabled() && !this.loading()) {
       this.clicked.emit();
     }

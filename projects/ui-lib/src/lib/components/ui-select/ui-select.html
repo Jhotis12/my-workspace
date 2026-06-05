@@ -1,10 +1,11 @@
 <div class="flex flex-col gap-1.5 w-full">
   @if (label()) {
-    <label class="text-[10px] font-monitor font-bold text-[#45f884]/70 uppercase tracking-[0.2em]">{{ label() }}</label>
+    <label [for]="selectId" class="text-[10px] font-monitor font-bold text-[#45f884]/70 uppercase tracking-[0.2em]">{{ label() }}</label>
   }
   
     <div class="relative">
     <select 
+      [id]="selectId"
       [value]="value()"
       [disabled]="disabled() || loading()"
       (change)="onSelectChange($event)"
