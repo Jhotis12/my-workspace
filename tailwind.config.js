@@ -6,6 +6,16 @@ module.exports = {
   ],
   theme: {
     extend: {
+      colors: {
+        portal: {
+          green: '#45f884',
+          blue: '#7dd3fc',
+          purple: '#a855f7',
+          pink: '#f72585',
+          dark: '#0a0a1a',
+          deep: '#12082a',
+        },
+      },
       fontFamily: {
         display: ['"Bangers"', 'cursive', 'sans-serif'],
         body: ['"Space Grotesk"', 'sans-serif'],
@@ -55,7 +65,7 @@ module.exports = {
         'portal-spin': 'portal-spin 6s linear infinite',
         'portal-spin-reverse': 'portal-spin-reverse 6s linear infinite',
         float: 'float 4s ease-in-out infinite',
-        drift: 'drift 25s linear infinite',
+        drift: 'drift 12s linear infinite',
         twinkle: 'twinkle 3s ease-in-out infinite',
         'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
         'scan-beam': 'scan-beam 2s linear infinite',
