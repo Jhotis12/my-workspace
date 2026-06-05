@@ -65,6 +65,33 @@ Se utilizó para:
 
 **Total: 6 archivos · 14 pruebas · 100% pasan ✅**
 
+### Auditoría de código y correcciones
+
+Se realizó una auditoría completa del código fuente enfocada en malas prácticas, escalabilidad y adherencia a los requisitos del proyecto. Se corrigieron los siguientes hallazgos:
+
+| Área | Problema | Corrección |
+|------|----------|------------|
+| Rendimiento | `(mouseenter)="0"` en filas de tabla disparaba change detection en cada hover | Eliminados los handlers; hover manejado con CSS puro |
+| Rendimiento | `track $index` en listas de tabla causaba re-render completo en cada cambio | Reemplazado por `trackById` usando el `id` único del registro |
+| Rendimiento | Suscripciones HTTP no se cancelaban al cambiar de recurso rápido | `fetchSubscription?.unsubscribe()` antes de cada nueva petición + `DestroyRef` cleanup |
+| Accesibilidad | `<th>` sin `scope`, `<label>` sin `for`, botón sin `aria-busy`, modal sin `role="dialog"` | Agregados atributos ARIA correspondientes |
+| Accesibilidad | Animaciones infinitas sin respetar `prefers-reduced-motion` | Media query en `styles.css` desactiva animaciones cuando el usuario lo prefiere |
+| Mantenibilidad | Color `#45f884` hardcodeado en 60+ lugares | Tokens semánticos en `tailwind.config.js`: `portal-green`, `portal-blue`, etc. |
+| API pública | Métodos de template expuestos como públicos | Marcados como `protected` para ocultar detalles de implementación |
+
+### Uso de Herramientas de IA (auditoría)
+
+Se utilizó opencode (Claude) para:
+- Analizar el código fuente en busca de malas prácticas, rendimiento y accesibilidad (48 hallazgos iniciales)
+- Contrastar cada hallazgo contra los requisitos documentados del proyecto para eliminar falsos positivos
+- Implementar las correcciones priorizadas: rendimiento (mouseenter, track, suscripciones), accesibilidad (ARIA, reduced-motion), y mantenibilidad (colores semánticos, protected methods)
+- Generar commits atómicos con mensajes convencionales
+
+### Decisiones con IA (auditoría)
+- Se **rechazó** refactorizar `character-detail.ts` para eliminar el cast `unknown as Record<string, unknown>` porque el componente ya cumple con `strict: true` (no usa `any`) y la naturaleza genérica del renderizado de campos dinámicos lo requiere.
+- Se **rechazó** eliminar `headerClicked` de ui-card, `selectionChange` de ui-select y cambiar los tipos de acción de ui-table, porque están explícitamente definidos en los requisitos.
+- Se **aceptó** marcar métodos internos como `protected` para mejorar el encapsulamiento.
+
 ### Notas sobre las pruebas
 - Framework: **Vitest** v4.1.8 (configurado en `tsconfig.spec.json` con `"types": ["vitest/globals"]`)
 - Mocking HTTP: `HttpTestingController` de `@angular/common/http/testing`

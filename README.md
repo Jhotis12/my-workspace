@@ -62,6 +62,11 @@ my-workspace/
 ├── projects/
 │   ├── ui-lib/          ← Librería de componentes
 │   └── demo-app/        ← App demo que consume la librería
+│       └── src/app/
+│           ├── star-field/       ← Canvas starfield background
+│           ├── character-detail/ ← Panel de detalle por recurso
+│           ├── services/         ← ApiService con signals
+│           └── models/           ← Interfaces Character, Episode, Location
 ├── angular.json
 ├── package.json
 ├── tailwind.config.js
@@ -166,7 +171,10 @@ La librería `ui-lib` está publicada como `@jhotis12/ui-lib@^1.0.0`. El workspa
 
 ## Diseño Visual
 
-- Paleta inspirada en Rick & Morty con portal green `#45f884` como acento principal
+- Paleta inspirada en Rick & Morty con acento portal green `#45f884`. Definida como tokens semánticos en Tailwind (`portal-green`, `portal-blue`, `portal-purple`, `portal-pink`, `portal-dark`, `portal-deep`) para mantenibilidad.
 - Tipografías: Bangers (headings), Space Grotesk (body), JetBrains Mono (monitor)
 - Responsivo: panel lateral en desktop, overlay full-screen en mobile
-- Animaciones: portal spin, float, twinkle, pulse-glow, scan-beam, drift
+- Animaciones: portal spin, float, twinkle, pulse-glow, scan-beam, drift, fade-in
+- Fondo animado: canvas starfield con efecto warp-speed (160 estrellas con profundidad Z)
+- Accesibilidad: `scope="col"` en tablas, `aria-busy` en botones, `for`/`id` en select, `role="alertdialog"` en modales
+- `prefers-reduced-motion`: todas las animaciones se desactivan respetando la preferencia del usuario
